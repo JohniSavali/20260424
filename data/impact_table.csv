@@ -1,0 +1,12 @@
+Asset,Type,Location,W4_Terrain_Risk,Barrier_Lake_Hit,Landslide_Hit,Debris_Flow_Hit,Notes,Hit_Priority
+Shelter_H001,W3 Shelter,Hualien City,3,N,N,N,outside event area,0
+Shelter_H002,W3 Shelter,Hualien City,2,N,N,N,outside event area,0
+Shelter_H003,W3 Shelter,Hualien City,1,N,N,N,outside event area,0
+Node_H42,W7 Bottleneck,Suhua Hwy,2,N,N,N,outside event area,0
+Node_H43,W7 Bottleneck,Suhua Hwy,3,N,N,N,outside event area,0
+Node_H44,W7 Bottleneck,Suhua Hwy,4,N,N,N,outside event area,0
+Node_H45,W7 Bottleneck,Suhua Hwy,5,N,N,N,outside event area,0
+Node_H46,W7 Bottleneck,Suhua Hwy,1,N,N,N,outside event area,0
+Guangfu_Elementary,W8 Guangfu Overlay,光復國小,1,N,N,N,no impact detected,0
+Guangfu_Community_Center,W8 Guangfu Overlay,台9線馬太鞍溪橋,1,N,N,N,no impact detected,0
+Matai'an_Bridge,W8 Guangfu Overlay,台9線馬太鞍溪橋,1,N,N,N,no impact detected,0

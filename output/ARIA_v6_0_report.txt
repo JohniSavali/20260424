@@ -1,0 +1,92 @@
+ARIA v6.0  VALIDATED DISASTER REPORT
+==================================================================
+
+Case study : Matai'an Barrier Lake, Hualien County, Taiwan
+Event      : Typhoon Colo -- landslide dam formation, August 2025
+Generated  : 2026-04-21 15:43
+
+==================================================================
+EXECUTIVE SUMMARY
+==================================================================
+Sentinel-2 L2A change detection confirmed a temporary barrier lake in
+the Matai'an valley following Typhoon Colo. Using ΔNDWI (Pre->Mid)
+with an F1-optimised threshold of tau = 0.15, we mapped
+15.34 km2 of high-confidence inundation and 11.14 km2 of
+borderline-confidence area. Validation against 60 instructor-corrected
+ground truth points yielded OA = 86.7%, Kappa = 0.673 (Substantial).
+The October post-event scene shows ΔNDWI returning to baseline,
+indicating the lake has largely drained.
+
+RECOMMENDATION
+  Zone 1 (15.34 km2) -> DANGER: do not enter without ground survey
+  Zone 2 (11.14 km2)  -> CAUTION: field verification required
+  Zone 3 (393.24 km2) -> SAFE for reconstruction activities
+
+==================================================================
+TEMPORAL COVERAGE
+==================================================================
+  Pre-event   2025-06-15   cloud 8.5%  (baseline)
+  Mid-event   2025-09-11   cloud 13.5%  (lake present)
+  Post-event  2025-10-16  cloud 2.5%  (recovery)
+
+Study area BBOX: W 121.28 / S 23.56 / E 121.52 / N 23.76
+Resolution: 10 m x 10 m (Sentinel-2 native)
+
+==================================================================
+SPECTRAL ANALYSIS
+==================================================================
+NDVI = (NIR-Red)/(NIR+Red)
+  Negative ΔNDVI in the lake zone confirms vegetation submergence.
+
+NDWI = (Green-NIR)/(Green+NIR)
+  Chosen as primary detection index -- directly sensitive to open water
+  rather than using vegetation loss as a proxy. Strongest positive ΔNDWI
+  marks the inundation core.
+
+BSI = ((SWIR+Red)-(NIR+Blue)) / ((SWIR+Red)+(NIR+Blue))
+  Elevated ΔBSI on slopes adjacent to the lake indicates exposed alluvium
+  and landslide debris -- consistent with the dam-forming mass movement.
+
+Cloud masking removed 15,107 phantom pixels (~1.51 km2)
+caused by cloud shadows mimicking open-water NDWI signatures.
+
+==================================================================
+THRESHOLD OPTIMISATION
+==================================================================
+  Sweep range     tau = 0.03 to 0.25  (9 thresholds tested)
+  Optimisation    Maximum F1-score
+  Best threshold  tau = 0.15  --  F1 = 0.7647
+  At tau = 0.15: PA = 86.7%,  UA = 68.4%
+
+==================================================================
+ACCURACY ASSESSMENT
+==================================================================
+  Validation points         60
+  TP / FP / FN / TN         13 / 6 / 2 / 39
+
+  Overall Accuracy (OA)     86.7%
+  Producer's Accuracy (PA)  86.7%  -- 2 actual lake pixel(s) missed
+  User's Accuracy (UA)      68.4%  -- 6 false alarm(s)
+  F1-Score                  0.765
+  Cohen's Kappa             0.673  (Substantial)
+
+==================================================================
+CONFIDENCE ZONES
+==================================================================
+  Zone 1  ΔNDWI > 0.225   15.34 km2   High confidence
+  Zone 2  ΔNDWI > 0.150   11.14 km2   Low confidence
+  Zone 3  ΔNDWI <= 0.150  393.24 km2   No detection
+
+==================================================================
+LIMITATIONS
+==================================================================
+1. PA = 86.7%: ~13.3% of genuinely inundated area may be undetected.
+   Shallow lake margins are most at risk of omission because their
+   NDWI signal is weak and sits just below the threshold.
+
+2. Optical sensors cannot penetrate cloud or forest canopy. SAR
+   (e.g. Sentinel-1) should be used to cross-validate during
+   cloud-covered phases of the typhoon.
+
+3. The 10 m resolution means sub-pixel features (narrow channels,
+   isolated structures) are not captured.
